@@ -88,7 +88,7 @@ class OpRom:
     chksum = 0
     for i in self.data[:-1]:
       chksum = (chksum + i) % 0x100
-    self.data[-1] = 0x100 - chksum
+    self.data[-1] = (-chksum) & 0xFF
 
     if self.next_rom is not None:
       self.next_rom.fix()
